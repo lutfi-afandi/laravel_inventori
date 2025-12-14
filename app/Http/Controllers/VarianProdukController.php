@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\VarianStoreRequest;
+use App\Http\Requests\VarianUpdateRequest;
+use App\Models\VarianProduk;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class VarianProdukController extends Controller
+{
+    public function store(VarianStoreRequest $request)
+    {
+        $fileName = time() . '.' . $request->file('gambar_varian')->getClientOriginalName();
+        Storage::disk('public')->putFileAs('varian-produk', $request->file('gambar_varian'), $fileName);
+
+        $varianProduk = VarianProduk::create([
+            'produk_id' => $request->produk_id,
+            'nomor_sku' => VarianProduk::generateNomorSku(),
+            'nama_varian' => $request->nama_varian,
+            'harga_varian' => $request->harga_varian,
+            'stok_varian' => $request->stok_varian,
+            'gambar_varian' => $fileName,
+        ]);
+
+        return response()->json([
+            'message' => 'Varian produk berhasil ditambahkan',
+            // 'varianProduk' => $varianProduk
+        ]);
+    }
+
+    public function update(VarianUpdateRequest $request, $varian_produk)
+    {
+        $varian = VarianProduk::findOrFail($varian_produk);
+
+        $fileName = $varian->gambar_varian;
+
+        if ($request->hasFile('gambar_varian')) {
+            Storage::disk('public')->delete('varian-produk/' . $varian->gambar_varian);
+            $fileName = time() . '.' . $request->file('gambar_varian')->getClientOriginalName();
+            Storage::disk('public')->putFileAs('varian-produk', $request->file('gambar_varian'), $fileName);
+        }
+
+        $varian->update([
+            'nama_varian' => $request->nama_varian,
+            'harga_varian' => $request->harga_varian,
+            'stok_varian' => $request->stok_varian,
+            'gambar_varian' => $fileName,
+        ]);
+
+        return response()->json([
+            'message' => 'Varian produk berhasil diperbarui',
+        ]);
+    }
+
+    public function destroy($varian_produk)
+    {
+        $varian = VarianProduk::findOrFail($varian_produk);
+        Storage::disk('public')->delete('varian-produk/' . $varian->gambar_varian);
+        $varian->delete();
+
+        toast()->success('Varian Produk Berhasil Dihapus');
+        return redirect()->route('master-data.produk.show', $varian->produk_id);
+    }
+}

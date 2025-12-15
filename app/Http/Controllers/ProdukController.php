@@ -11,12 +11,12 @@ class ProdukController extends Controller
 {
     //
 
-    public $oageTitel = 'Data Produk';
+    public $pageTitle = 'Data Produk';
     public function index()
     {
         $query = Produk::query();
+        $pageTitle = $this->pageTitle;
         $perPage = request()->query('perPage') ?? 10;
-        $pageTitle = $this->oageTitel;
         $search = request()->query('search');
 
         $query->with('kategori:id,nama_kategori');

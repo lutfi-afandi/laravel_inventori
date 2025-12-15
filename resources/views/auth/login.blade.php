@@ -5,7 +5,9 @@
         <div class="row justify-content-center">
             <div class="col-md-8">
                 <div class="card">
-                    <div class="card-header">{{ __('Login') }}</div>
+                    <div class="card-header text-center d-flex justify-content-beetween align-items-center">
+                        <h4 class="text-center">Login</h4>
+                    </div>
 
                     <div class="card-body">
                         <form method="POST" action="{{ route('login') }}">

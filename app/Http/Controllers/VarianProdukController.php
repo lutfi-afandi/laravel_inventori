@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\VarianStoreRequest;
 use App\Http\Requests\VarianUpdateRequest;
+use App\Models\KartuStok;
 use App\Models\VarianProduk;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class VarianProdukController extends Controller
@@ -32,7 +34,12 @@ class VarianProdukController extends Controller
 
     public function update(VarianUpdateRequest $request, $varian_produk)
     {
+        $isAdjustment = false;
         $varian = VarianProduk::findOrFail($varian_produk);
+
+        if ($request->stok_varian != $varian->stok_varian) {
+            $isAdjustment = true;
+        }
 
         $fileName = $varian->gambar_varian;
 
@@ -48,6 +55,17 @@ class VarianProdukController extends Controller
             'stok_varian' => $request->stok_varian,
             'gambar_varian' => $fileName,
         ]);
+
+        if ($isAdjustment) {
+            $kartuStok = new KartuStok();
+            $kartuStok->jenis_transaksi = 'adjustment';
+            $kartuStok->nomor_sku = $varian->nomor_sku;
+            $kartuStok->stok_akhir = $request->stok_varian;
+            $kartuStok->petugas = Auth::user()->name;
+            $kartuStok->save();
+        }
+        // dd($isAdjustment, $kartuStok);
+
 
         return response()->json([
             'message' => 'Varian produk berhasil diperbarui',

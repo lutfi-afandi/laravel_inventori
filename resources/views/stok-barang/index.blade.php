@@ -29,36 +29,40 @@
                     <x-button-reset-filter route="master-data.stok-barang.index" />
                 </div>
             </div>
-            <table class="table mt-5">
-                <thead>
-                    <tr>
-                        <th class="text-center">No</th>
-                        <th>SKU</th>
-                        <th>Produk</th>
-                        <th>Kategori</th>
-                        <th>Stok</th>
-                        <th>Harga</th>
-                        <th>Kartu Stok</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($produk as $index =>$item)
+            <div class="table-responsive">
+                <table class="table mt-5">
+                    <thead>
                         <tr>
-                            <th class="text-center">{{ $index + 1 }}</th>
-                            <td>{{ $item['nomor_sku'] }}</td>
-                            <td>{{ $item['produk'] }}</td>
-                            <td>{{ $item['kategori'] }}</td>
-                            <td>{{ number_format($item['stok']) }}</td>
-                            <td>Rp. {{ number_format($item['harga']) }}</td>
-                            <td></td>
+                            <th class="text-center">No</th>
+                            <th>SKU</th>
+                            <th>Produk</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Harga</th>
+                            <th>Kartu Stok</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="text-center">Data Kosong</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @forelse ($produk as $index =>$item)
+                            <tr>
+                                <th class="text-center">{{ $index + 1 }}</th>
+                                <td>{{ $item['nomor_sku'] }}</td>
+                                <td>{{ $item['produk'] }}</td>
+                                <td>{{ $item['kategori'] }}</td>
+                                <td>{{ number_format($item['stok']) }}</td>
+                                <td>Rp. {{ number_format($item['harga']) }}</td>
+                                <td>
+                                    <x-kartu-stok nomor_sku="{{ $item['nomor_sku'] }}" />
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="text-center">Data Kosong</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 @endsection

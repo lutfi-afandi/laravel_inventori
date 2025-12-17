@@ -36,6 +36,7 @@ class StokBarangController extends Controller
         }
 
         $paginator = $query->paginate($perPage)->appends(request()->query());
+
         $produk = $paginator->getCollection()->map(function ($q) {
             return [
                 'varian_id' => $q->id,

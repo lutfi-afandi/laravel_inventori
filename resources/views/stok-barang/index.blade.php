@@ -2,7 +2,7 @@
 @section('title')
     {{ $pageTitle }}
 @endsection
-
+<!--ini sebelumnya di stok barang selesai-->
 @section('content')
     <div class="card">
         <div class="card-body py-5">

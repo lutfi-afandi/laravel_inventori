@@ -10,7 +10,7 @@ class KartuStokController extends Controller
 {
     public function kartuStok($nomor_sku)
     {
-        $query = KartuStok::where('nomor_sku', $nomor_sku)->orderBy('created_at', 'desc')->paginate(1);
+        $query = KartuStok::where('nomor_sku', $nomor_sku)->orderBy('created_at', 'desc')->paginate(10);
         return KartuStokResource::collection($query);
     }
 }

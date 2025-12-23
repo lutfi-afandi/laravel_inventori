@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Transaksi extends Model
+{
+    protected $fillable = [
+        'nomor_transaksi',
+        'jenis_transaksi',
+        'jumlah_barang',
+        'total_barang',
+        'keterangan',
+        'petugas',
+        'pengirim',
+        'penerima',
+        'kontak',
+    ];
+
+    public function items()
+    {
+        return $this->hasMany(TransaksiItem::class, 'transaksi_id');
+    }
+
+    public static function getNomorTransaksi($jenisTransaksi)
+    {
+        $prefix = $jenisTransaksi === 'pemasukan' ? 'PM' : 'PG';
+        $date = date('Ymd');
+        $lastTransaksi = self::where('nomor_transaksi', 'like', $prefix . $date . '%')
+            ->orderBy('nomor_transaksi', 'desc')->first();
+        $nomorTransaksi = $lastTransaksi ? (int) substr($lastTransaksi->nomor_transaksi, -6) + 1 : 1;
+        return $prefix . $date . $nomorTransaksi;
+    }
+}

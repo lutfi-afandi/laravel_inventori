@@ -81,4 +81,28 @@ class VarianProdukController extends Controller
         toast()->success('Varian Produk Berhasil Dihapus');
         return redirect()->route('master-data.produk.show', $varian->produk_id);
     }
+
+    public function getVarianProduk()
+    {
+        //
+        $search = request()->query('search');
+        $varians = VarianProduk::with('produk')
+            ->where(function ($query) use ($search) {
+                $query->where('nama_varian', 'like', '%' . $search . '%')
+                    ->orWhere('nomor_sku', 'like', '%' . $search . '%')
+                    ->orWhereHas('produk', function ($q) use ($search) {
+                        $q->where('nama_produk', 'like', '%' . $search . '%');
+                    });
+            })->get()->map(function ($q) {
+                return [
+                    'id' => $q->id,
+                    'text' => $q->produk->nama_produk . ' - ' . $q->nama_varian,
+                    'harga' => $q->harga,
+                    'stok' => $q->stok_varian,
+                    'nomor_sku' => $q->nomor_sku
+                ];
+            });
+
+        return response()->json($varians);
+    }
 }

@@ -8,7 +8,11 @@
     <link rel="icon" href="{{ asset('template/assets/img/kaiadmin/favicon.ico') }}" type="image/x-icon" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Fonts and icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
     <script src="{{ asset('template/assets/js/plugin/webfont/webfont.min.js') }}"></script>
+
     <script>
         WebFont.load({
             google: {
@@ -204,6 +208,10 @@
 
     <!-- Kaiadmin JS -->
     <script src="{{ asset('template/assets/js/kaiadmin.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css"
+        rel="stylesheet">
+
 
     @stack('script')
 
